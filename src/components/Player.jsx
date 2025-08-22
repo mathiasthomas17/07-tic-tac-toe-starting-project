@@ -1,26 +1,31 @@
 import React from 'react'
 import { useState } from 'react'
-const Player = ({name,symbol}) => {
+const Player = ({initialName,symbol}) => {
     const [isEditing,setIsEditing] = useState(false)
+    const [playerName,setPlayerName] = useState(initialName)
 
     function handleEditClick(){
-        setIsEditing(!isEditing)
+        setIsEditing((editing)=>!isEditing)
     }
-    let playername = <span className="player-name">{name}</span>
+
+    function handleChange(e){
+      setPlayerName(e.target.value)
+    }
+
+    let editablePlayerName = <span className="player-name">{playerName}</span>
     if(isEditing){
-        playername = <input type="text" required />
+        editablePlayerName = <input type="text" required value={playerName} onChange={handleChange}/>
     }
   return (
     <li>
           <span className="player">
-            {playername}
+            {editablePlayerName}
           <span className="player-symbol">{symbol}</span>
           </span>
-          <button onClick={handleEditClick}>Edit</button>
+          <button onClick={handleEditClick}>{isEditing ? 'SAVE' : 'EDIT'}</button>
     </li>
   )
 }
 
 export default Player
 
-// 76

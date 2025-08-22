@@ -1,3 +1,4 @@
+import GameBoard from "./components/GameBoard"
 import Player from "./components/Player"
 function App() {
   
@@ -5,11 +6,11 @@ function App() {
   return <main>
     <div id="game-container">
       <ol id="players">
-      <Player name={'Player 1'} symbol={'A'} />
-       <Player name={'Player 2'} symbol={'B'} />
+      <Player initialName={'Player 1'} symbol={'A'} />
+       <Player initialName={'Player 2'} symbol={'B'} />
       </ol>
 
-      GAME BOARD
+      <GameBoard/>
     </div>
     LOG
   </main>
